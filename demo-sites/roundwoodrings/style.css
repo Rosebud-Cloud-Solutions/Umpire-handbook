@@ -1,0 +1,328 @@
+/* Roundwood Rings — demo site styles */
+
+:root {
+  --fir: #1d3b31;
+  --fir-deep: #142a23;
+  --linen: #f1ebe0;
+  --linen-dark: #e3dac9;
+  --ink: #1e1c18;
+  --ink-soft: #5a554b;
+  --lapis: #2f4c96;
+  --lapis-ink: #22376d;
+  --maxw: 1180px;
+  --gutter: clamp(16px, 4vw, 48px);
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--fir);
+  color: var(--linen);
+  min-height: 100vh;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--lapis);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--maxw), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Header */
+
+.site-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0 18px;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand span { color: var(--linen-dark); font-weight: 400; }
+
+.site-nav { display: flex; gap: 28px; }
+
+.site-nav a {
+  text-decoration: none;
+  font-size: 1rem;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a[aria-current="page"] { border-bottom-color: var(--linen); }
+.site-nav a:hover { border-bottom-color: var(--linen-dark); }
+
+/* Hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  background: var(--linen);
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.hero-photo {
+  min-height: 420px;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 45%;
+}
+
+.hero-copy {
+  padding: clamp(28px, 5vw, 64px) clamp(24px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+
+.hero-copy p {
+  margin: 0 0 14px;
+  max-width: 38ch;
+  color: var(--ink-soft);
+}
+
+.hero-copy p.price-note {
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 22px;
+  background: var(--lapis);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.btn:hover { background: var(--lapis-ink); }
+
+/* Pieces */
+
+.pieces { padding: clamp(40px, 7vw, 88px) 0 clamp(32px, 5vw, 64px); }
+
+.section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.section-intro h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.section-intro p {
+  margin: 0;
+  color: var(--linen-dark);
+  max-width: 56ch;
+}
+
+.piece-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 28px;
+}
+
+.piece { margin: 0; }
+
+.piece img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--fir-deep);
+}
+
+.piece img.from-top { object-position: 50% 15%; }
+
+.piece figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(241, 235, 224, 0.35);
+  margin-top: 10px;
+}
+
+.piece figcaption b { font-weight: 500; }
+.piece figcaption small {
+  display: block;
+  color: var(--linen-dark);
+  font-size: 0.9rem;
+}
+.piece figcaption .price {
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* Making */
+
+.making {
+  background: var(--linen);
+  color: var(--ink);
+  padding: clamp(40px, 7vw, 88px) 0;
+}
+
+.making .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 24px 48px;
+}
+
+.making h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.making p { margin: 0 0 1em; max-width: 60ch; color: var(--ink-soft); }
+.making p:last-child { margin-bottom: 0; }
+
+/* Footer */
+
+.site-foot {
+  padding: 32px 0 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  color: var(--linen-dark);
+  font-size: 0.95rem;
+}
+
+.site-foot nav { display: flex; gap: 20px; }
+
+/* Contact page */
+
+.contact {
+  background: var(--linen);
+  color: var(--ink);
+  margin-top: 12px;
+  padding: clamp(36px, 6vw, 72px) clamp(24px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 40px 64px;
+}
+
+.contact h1 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+}
+
+.contact-info p { margin: 0 0 1em; max-width: 44ch; color: var(--ink-soft); }
+
+.contact-info dl {
+  margin: 28px 0 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 24px;
+}
+
+.contact-info dt { color: var(--ink-soft); }
+.contact-info dd { margin: 0; }
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid #b9b0a0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+}
+
+.contact-form textarea { min-height: 140px; resize: vertical; }
+
+.contact-form .btn { margin-top: 4px; }
+
+.form-note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .piece-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .section-intro,
+  .making .wrap,
+  .contact { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .piece-grid { grid-template-columns: 1fr; gap: 32px; }
+  .site-head { flex-direction: column; gap: 10px; }
+  .hero-photo { aspect-ratio: 1 / 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a, .btn { transition: border-color 120ms, background-color 120ms; }
+}
